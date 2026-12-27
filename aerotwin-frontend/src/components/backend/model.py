@@ -15,7 +15,14 @@ class PINN(nn.Module):
     def forward(self, x):
         return self.net(x)
 
+import os
+
 model = PINN()
-test_input = torch.tensor([[0.5, 0.5, 0.5, 5.0]])
-temperature = model(test_input)
+model_path = os.path.join(os.path.dirname(__file__), "pinn_model.pt")
+model.load_state_dict(torch.load(model_path))
+model.eval()
+
+test_input = torch.tensor([[0.5, 0.5, 0.1, 5.0]])
+with torch.no_grad():
+    temperature = model(test_input)
 print("Predicted Temperature:", temperature.item())
