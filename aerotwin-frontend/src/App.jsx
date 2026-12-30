@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import TurbineBlade from './components/TurbineBlade'
+
 
 function App() {
   const [x, setX] = useState(0.5)
@@ -68,6 +70,7 @@ function App() {
           <p>X-axis: Time (0 to 10 seconds) | Y-axis: Temperature</p>
         </div>
       )}
+      <TurbineBlade />
     </div>
   )
 }
